@@ -123,6 +123,8 @@ It prints its file count only after completion; large publications can take seve
 
 `.env` is shell-sourced for storage operations, so quote values containing spaces or `#`. Unit tests never source it.
 
+The sample's boto3 clients append `b2ai-aistore-b2-cosmos-video-curation` to their User-Agent so direct B2 requests can be attributed in B2 request logs.
+
 `make run` options: `--input-prefix` (default `raw`), `--output-prefix` (default `curated`), `--run-id`, `--work-dir`, `--model-dir`, `--clip-seconds`, `--video-limit`, `--encoder`, `--skip-prefetch`, `--dry-run`. Other flags are forwarded to Curator, except input, output, model path, encoder, clip duration, embedding model, and captioning flags. The sample uses the verified Cosmos-Embed1 224p model. Default run IDs contain a timestamp and random suffix; an explicit `--run-id` must be a single identifier, and an existing `work/<run-id>/` is refused.
 
 To curate your own videos, seed them under a new immutable prefix per dataset revision. AIS keeps serving cached objects for a prefix, so overwriting inputs in place can return old data.
@@ -141,7 +143,7 @@ Seeding writes directly to B2. Curator reads every video under the selected pref
 make bench ARGS="--prefix raw/ --limit 50 --workers 16"
 ```
 
-`benchmarks/read_throughput.py` compares direct B2 reads, AIS cold reads, and AIS warm reads. Cold mode evicts only the selected keys; warm mode fills them before timing. Reads stream in bounded chunks. Reports include wall time, MB/s, p50/p99 latency, and measured B2 GETs and bytes: client GETs in `b2-direct` mode, and deltas of the AIS target's `aws.get.n` / `aws.get.size` counters in AIS modes. They are written to `results/read_throughput-<timestamp>.{json,md}` (change with `--out-dir`). `--workers` sets concurrent GETs per mode (default 16). The counters are cluster-wide, so run on an otherwise idle cluster. `--drop-caches` drops the client's page cache on Linux; remote AIS targets need separate treatment. Record link bandwidth (`--link-gbps`), dataset size, and host configuration with results, and use B2 reports and [current B2 pricing](https://www.backblaze.com/cloud-storage/pricing) for cost. This repository publishes no numbers.
+`benchmarks/read_throughput.py` compares direct B2 reads, AIS cold reads, and AIS warm reads. Cold mode evicts only the selected keys; warm mode fills them before timing. Reads stream in bounded chunks. Reports include wall time, MB/s, p50/p99 latency, and measured B2 GETs and bytes: client GETs in `b2-direct` mode, and deltas of the AIS target's `aws.get.n` / `aws.get.size` counters in AIS modes. They are written to `results/read_throughput-<timestamp>.{json,md}` (change with `--out-dir`). `--workers` sets concurrent GETs per mode (default 16). The counters are cluster-wide, so run on an otherwise idle cluster. `--drop-caches` drops the client's page cache on Linux; remote AIS targets need separate treatment. Record link bandwidth (`--link-gbps`), dataset size, and host configuration with results, and use B2 reports and [current B2 pricing](https://www.backblaze.com/cloud-storage/pricing?utm_source=github&utm_medium=readme&utm_campaign=ai_artifacts&utm_content=b2ai-aistore-b2-cosmos-video-curation) for cost. This repository publishes no numbers.
 
 ## Tests
 
