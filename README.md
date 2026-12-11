@@ -123,6 +123,8 @@ It prints its file count only after completion; large publications can take seve
 
 `.env` is shell-sourced for storage operations, so quote values containing spaces or `#`. Unit tests never source it.
 
+The sample's boto3 clients append `b2ai-aistore-b2-cosmos-video-curation` to their User-Agent so direct B2 requests can be attributed in B2 request logs.
+
 `make run` options: `--input-prefix` (default `raw`), `--output-prefix` (default `curated`), `--run-id`, `--work-dir`, `--model-dir`, `--clip-seconds`, `--video-limit`, `--encoder`, `--skip-prefetch`, `--dry-run`. Other flags are forwarded to Curator, except input, output, model path, encoder, clip duration, embedding model, and captioning flags. The sample uses the verified Cosmos-Embed1 224p model. Default run IDs contain a timestamp and random suffix; an explicit `--run-id` must be a single identifier, and an existing `work/<run-id>/` is refused.
 
 To curate your own videos, seed them under a new immutable prefix per dataset revision. AIS keeps serving cached objects for a prefix, so overwriting inputs in place can return old data.
