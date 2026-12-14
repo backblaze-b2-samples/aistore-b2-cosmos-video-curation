@@ -32,6 +32,7 @@ AIS_ANON_USER = "ais-anonymous"
 _CHECKSUM_MODE = "when_required"  # skip optional CRC trailers some S3-compatible stores reject
 
 _BOTO_CONFIG = BotoConfig(
+    user_agent_extra="b2ai-aistore-b2-cosmos-video-curation",
     max_pool_connections=64,
     s3={"addressing_style": "path"},
     retries={"mode": "standard", "max_attempts": 5},
