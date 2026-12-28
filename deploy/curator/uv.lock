@@ -417,13 +417,13 @@ requires-dist = [
 
 [[package]]
 name = "cvcuda-cu12"
-version = "0.19.0"
+version = "0.20.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bd/8d/24707d63b28076590c672769a44a9a79d061183d3190b730370bbd3b4a66/cvcuda_cu12-0.19.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:16640219c25d1a2f926c8e00babe8d68bde6c76c3dff95a0a09b86dc46e5d653", size = 168549077, upload-time = "2026-10-20T18:19:42.836Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/08/1e6035b392934d5675fd0c17875a880634847be0222f81a9bbee8c2f49a6/cvcuda_cu12-0.20.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c5b87567ffb43696ece66ed254ecc5c0ef2d2968bf22e9c62cc5ad57a7fa3bef", size = 188022760, upload-time = "2026-12-18T17:51:50.266Z" },
 ]
 
 [[package]]
